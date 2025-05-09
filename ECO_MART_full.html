@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ECO_MART</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+    header, footer {
+      background: #2e7d32;
+      color: #fff;
+      padding: 15px 10px;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 10px 0;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: white;
+      background: #388e3c;
+      padding: 8px 16px;
+      border-radius: 4px;
+    }
+    nav a:hover {
+      background: #1b5e20;
+    }
+    .content {
+      padding: 20px;
+    }
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+    .product {
+      background: white;
+      border-radius: 8px;
+      padding: 10px;
+      width: 180px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .product img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+    .product h4 {
+      margin: 10px 0 5px;
+      font-size: 16px;
+    }
+    .product p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+    .product button {
+      background: #4caf50;
+      border: none;
+      color: white;
+      padding: 8px;
+      margin-top: 5px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .product button:hover {
+      background: #388e3c;
+    }
+    .cart {
+      margin-top: 30px;
+    }
+    .cart h3 {
+      text-align: center;
+    }
+    #cartItems {
+      max-width: 500px;
+      margin: auto;
+    }
+    .cart-item {
+      background: white;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .contact, .login {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      box-sizing: border-box;
+    }
+    .hidden { display: none; }
+    .whatsapp {
+      background: #25D366;
+      color: white;
+      padding: 10px;
+      display: inline-block;
+      margin-top: 10px;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ECO_MART</h1>
+  <p>Your trusted source for daily essentials</p>
+  <nav>
+    <a href="#shop">Shop</a>
+    <a href="#cart">Cart</a>
+    <a href="#contact">Contact</a>
+    <a href="#login">Login</a>
+  </nav>
+</header>
+
+<div class="content" id="shop">
+  <h2>Shop Products</h2>
+  <div class="products" id="productList">
+    <!-- Product Cards -->
+  </div>
+</div>
+
+<div class="content cart" id="cart">
+  <h3>Your Cart</h3>
+  <div id="cartItems"></div>
+</div>
+
+<div class="content contact" id="contact">
+  <h3>Contact Us</h3>
+  <p>Email: <a href="mailto:collywam5@gmail.com">collywam5@gmail.com</a></p>
+  <p>Phone: <a href="tel:+254711259298">+254711259298</a></p>
+  <a class="whatsapp" href="https://wa.me/254711259298" target="_blank">Chat on WhatsApp</a>
+</div>
+
+<div class="content login" id="login">
+  <h3>Login</h3>
+  <input type="text" placeholder="Username" />
+  <input type="password" placeholder="Password" />
+  <button onclick="alert('Login successful!')">Login</button>
+</div>
+
+<footer>
+  <p>&copy; 2025 ECO_MART. All rights reserved.</p>
+</footer>
+
+<script>
+  const products = [
+    { name: "Toothpaste", price: 120, img: "https://i.imgur.com/tKPnH3Z.jpg" },
+    { name: "Toilet Paper", price: 90, img: "https://i.imgur.com/4Hg4NP4.jpg" },
+    { name: "Salt 1kg", price: 30, img: "https://i.imgur.com/Vzrf6fD.jpg" },
+    { name: "Sugar 2kg", price: 320, img: "https://i.imgur.com/EdF1pmT.jpg" },
+    { name: "Tea Leaves 250g", price: 150, img: "https://i.imgur.com/ejgDlch.jpg" },
+    { name: "Cooking Oil 1L", price: 490, img: "https://i.imgur.com/So1avKa.jpg" },
+    { name: "Broom", price: 100, img: "https://i.imgur.com/x6zE47e.jpg" },
+    { name: "Bar Soap", price: 60, img: "https://i.imgur.com/BeqTdxj.jpg" },
+    { name: "Dishwashing Paste", price: 80, img: "https://i.imgur.com/Y9MF0bP.jpg" },
+    { name: "Laundry Basket", price: 650, img: "https://i.imgur.com/J46NOGZ.jpg" },
+    { name: "Cooking Pot", price: 800, img: "https://i.imgur.com/DjX6V3G.jpg" },
+    { name: "Plates Set", price: 1200, img: "https://i.imgur.com/pDPr2pp.jpg" },
+    { name: "Spoon Set", price: 300, img: "https://i.imgur.com/HFViyDO.jpg" },
+    { name: "Gas Lighter", price: 250, img: "https://i.imgur.com/nKYpvl5.jpg" },
+    { name: "Toothbrush", price: 60, img: "https://i.imgur.com/kcM0Dki.jpg" },
+    { name: "Shampoo", price: 290, img: "https://i.imgur.com/hL9TQqP.jpg" },
+    { name: "Bathing Soap", price: 70, img: "https://i.imgur.com/EmxFJFl.jpg" },
+    { name: "Loaf of Bread", price: 70, img: "https://i.imgur.com/kO8Z7hf.jpg" },
+    { name: "Milk 500ml", price: 70, img: "https://i.imgur.com/1MHFVjc.jpg" },
+    { name: "Eggs (Tray)", price: 480, img: "https://i.imgur.com/lj23TNg.jpg" },
+    { name: "Onions 1kg", price: 120, img: "https://i.imgur.com/M8e1iZI.jpg" },
+    { name: "Tomatoes 1kg", price: 150, img: "https://i.imgur.com/L0NnL7e.jpg" },
+    { name: "Carrots 1kg", price: 100, img: "https://i.imgur.com/JtwMDRB.jpg" },
+    { name: "Handwash", price: 200, img: "https://i.imgur.com/c9UPO6R.jpg" },
+    { name: "Toilet Cleaner", price: 300, img: "https://i.imgur.com/95hxqAf.jpg" },
+    { name: "Steel Wool", price: 50, img: "https://i.imgur.com/5sDpLYK.jpg" },
+    { name: "Face Towel", price: 150, img: "https://i.imgur.com/FN1z3Fo.jpg" },
+    { name: "Plastic Basin", price: 200, img: "https://i.imgur.com/VqudJmx.jpg" },
+    { name: "Water Bottle", price: 350, img: "https://i.imgur.com/A4f1xuF.jpg" },
+    { name: "Electric Kettle", price: 1800, img: "https://i.imgur.com/JJgvM1Y.jpg" },
+    { name: "Mop Set", price: 1000, img: "https://i.imgur.com/VEZkCvZ.jpg" },
+    { name: "Bucket", price: 250, img: "https://i.imgur.com/N7ez4A2.jpg" },
+    { name: "Dustbin", price: 500, img: "https://i.imgur.com/XBlYiey.jpg" },
+    { name: "Rice 2kg", price: 300, img: "https://i.imgur.com/ru94Ptc.jpg" },
+    { name: "Maize Flour 2kg", price: 220, img: "https://i.imgur.com/kKT6mpO.jpg" }
+  ];
+
+  const productList = document.getElementById("productList");
+  const cartItems = document.getElementById("cartItems");
+  const cart = [];
+
+  products.forEach((product, index) => {
+    const div = document.createElement("div");
+    div.className = "product";
+    div.innerHTML = `
+      <img src="${product.img}" alt="${product.name}">
+      <h4>${product.name}</h4>
+      <p>KES ${product.price}</p>
+      <button onclick="addToCart(${index})">Add to Cart</button>
+    `;
+    productList.appendChild(div);
+  });
+
+  function addToCart(index) {
+    cart.push(products[index]);
+    renderCart();
+  }
+
+  function renderCart() {
+    cartItems.innerHTML = "";
+    cart.forEach((item, i) => {
+      const div = document.createElement("div");
+      div.className = "cart-item";
+      div.innerHTML = `
+        <span>${item.name} - KES ${item.price}</span>
+        <button onclick="removeFromCart(${i})">Remove</button>
+      `;
+      cartItems.appendChild(div);
+    });
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    renderCart();
+  }
+</script>
+</body>
+</html>
